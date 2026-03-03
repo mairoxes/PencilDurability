@@ -61,4 +61,15 @@ public class PencilTests
 
         paper.Text.Should().Be("a b c d");
     }
+
+    [Fact]
+    public void Write_DullPencilWritesSpaces()
+    {
+        var pencil = new Pencil(0);
+        var paper = new Paper();
+
+        pencil.Write(paper, "hello");
+
+        paper.Text.Should().Be("     ");
+    }
 }
