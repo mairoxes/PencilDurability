@@ -27,4 +27,16 @@ public class PencilTests
 
         paper.Text.Should().Be("She sells sea shells down by the sea shore");
     }
+
+    [Fact]
+    public void Write_LowercaseDegradesDurabilityByOne()
+    {
+        var pencil = new Pencil(4);
+        var paper = new Paper();
+
+        pencil.Write(paper, "aaaa");
+        pencil.Write(paper, "a");
+
+        paper.Text.Should().Be("aaaa ");
+    }
 }
