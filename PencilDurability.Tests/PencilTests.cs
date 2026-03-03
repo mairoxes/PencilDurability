@@ -163,4 +163,16 @@ public class PencilTests
 
         paper.Text.Should().Be("Buffalo B   ");
     }
+
+    [Fact]
+    public void Erase_WhitespaceDoesntCostEraser()
+    {
+        var pencil = new Pencil(eraserDurability: 5);
+        var paper = new Paper();
+
+        pencil.Write(paper, "a b c d");
+        pencil.Erase(paper, "a b c");
+
+        paper.Text.Should().Be("      d");
+    }
 }
