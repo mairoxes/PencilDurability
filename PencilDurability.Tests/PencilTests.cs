@@ -15,4 +15,16 @@ public class PencilTests
 
         paper.Text.Should().Be("hello");
     }
+
+    [Fact]
+    public void Write_AppendsToExistingText()
+    {
+        var pencil = new Pencil();
+        var paper = new Paper();
+
+        pencil.Write(paper, "She sells sea shells");
+        pencil.Write(paper, " down by the sea shore");
+
+        paper.Text.Should().Be("She sells sea shells down by the sea shore");
+    }
 }
