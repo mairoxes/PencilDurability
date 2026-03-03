@@ -13,6 +13,12 @@ public class Pencil
     {
         foreach (var c in text)
         {
+            if (char.IsWhiteSpace(c))
+            {
+                paper.Text += c;
+                continue;
+            }
+
             var cost = char.IsUpper(c) ? 2 : 1;
             if (_durability >= cost)
             {
