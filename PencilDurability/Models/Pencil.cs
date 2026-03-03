@@ -15,7 +15,11 @@ public class Pencil
 
     public void Sharpen()
     {
-        _durability = _initialDurability;
+        if (_length > 0)
+        {
+            _durability = _initialDurability;
+            _length--;
+        }
     }
 
     public void Write(Paper paper, string text)
