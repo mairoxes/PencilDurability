@@ -2,7 +2,15 @@ namespace PencilDurability.Models;
 
 public class Paper
 {
-    public string Text { get; set; } = string.Empty;
+    public string Text { get; private set; } = string.Empty;
+
+    public Paper(string initialText = "")
+    {
+        Text = initialText;
+    }
+
+    public void Append(char c) => Text += c;
+    public void Append(string text) => Text += text;
 
     public int EditAt(int position, string text, int durability)
     {

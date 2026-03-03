@@ -192,8 +192,7 @@ public class PencilTests
     public void Edit_FillsInErasedGap()
     {
         var pencil = new Pencil();
-        var paper = new Paper();
-        paper.Text = "An       a day keeps the doctor away";
+        var paper = new Paper("An       a day keeps the doctor away");
 
         pencil.Edit(paper, 3, "onion");
 
@@ -204,8 +203,7 @@ public class PencilTests
     public void Edit_CollisionProducesAtSymbol()
     {
         var pencil = new Pencil();
-        var paper = new Paper();
-        paper.Text = "An       a day keeps the doctor away";
+        var paper = new Paper("An       a day keeps the doctor away");
 
         pencil.Edit(paper, 3, "artichoke");
 
@@ -216,8 +214,7 @@ public class PencilTests
     public void Edit_DegradesPencilDurability()
     {
         var pencil = new Pencil(3);
-        var paper = new Paper();
-        paper.Text = "An       a day";
+        var paper = new Paper("An       a day");
 
         pencil.Edit(paper, 3, "onion");
 

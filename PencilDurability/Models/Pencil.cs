@@ -40,19 +40,19 @@ public class Pencil
         {
             if (char.IsWhiteSpace(c))
             {
-                paper.Text += c;
+                paper.Append(c);
                 continue;
             }
 
             var cost = char.IsUpper(c) ? 2 : 1;
             if (_durability >= cost)
             {
-                paper.Text += c;
+                paper.Append(c);
                 _durability -= cost;
             }
             else
             {
-                paper.Text += ' ';
+                paper.Append(' ');
             }
         }
     }
