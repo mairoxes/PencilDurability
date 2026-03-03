@@ -39,4 +39,15 @@ public class PencilTests
 
         paper.Text.Should().Be("aaaa ");
     }
+
+    [Fact]
+    public void Write_UppercaseDegradesDurabilityByTwo()
+    {
+        var pencil = new Pencil(4);
+        var paper = new Paper();
+
+        pencil.Write(paper, "Text");
+
+        paper.Text.Should().Be("Tex ");
+    }
 }
