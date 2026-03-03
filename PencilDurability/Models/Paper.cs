@@ -11,6 +11,8 @@ public class Paper
         {
             if (chars[position + i] == ' ')
                 chars[position + i] = text[i];
+            else
+                chars[position + i] = '@';
         }
         Text = new string(chars);
     }
