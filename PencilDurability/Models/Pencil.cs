@@ -13,10 +13,11 @@ public class Pencil
     {
         foreach (var c in text)
         {
-            if (_durability > 0)
+            var cost = char.IsUpper(c) ? 2 : 1;
+            if (_durability >= cost)
             {
                 paper.Text += c;
-                _durability--;
+                _durability -= cost;
             }
             else
             {
