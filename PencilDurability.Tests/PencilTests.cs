@@ -151,4 +151,16 @@ public class PencilTests
         paper.Text.Should().Be("abc    ");
         paper.Text.Length.Should().Be(7);
     }
+
+    [Fact]
+    public void Erase_EraserDegradesByOnePerChar()
+    {
+        var pencil = new Pencil(eraserDurability: 3);
+        var paper = new Paper();
+
+        pencil.Write(paper, "Buffalo Bill");
+        pencil.Erase(paper, "Bill");
+
+        paper.Text.Should().Be("Buffalo B   ");
+    }
 }
