@@ -5,12 +5,14 @@ public class Pencil
     private int _durability;
     private readonly int _initialDurability;
     private int _length;
+    private int _eraserDurability;
 
-    public Pencil(int durability = int.MaxValue, int length = 0)
+    public Pencil(int durability = int.MaxValue, int length = 0, int eraserDurability = int.MaxValue)
     {
         _durability = durability;
         _initialDurability = durability;
         _length = length;
+        _eraserDurability = eraserDurability;
     }
 
     public void Sharpen()
@@ -24,7 +26,7 @@ public class Pencil
 
     public void Erase(Paper paper, string word)
     {
-        paper.Erase(word);
+        _eraserDurability = paper.Erase(word, _eraserDurability);
     }
 
     public void Write(Paper paper, string text)
