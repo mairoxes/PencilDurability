@@ -138,4 +138,17 @@ public class PencilTests
 
         paper.Text.Should().Be("How much wood would a woodchuck chuck if a wood      could       wood?");
     }
+
+    [Fact]
+    public void Erase_PreservesStringLength()
+    {
+        var pencil = new Pencil();
+        var paper = new Paper();
+
+        pencil.Write(paper, "abc def");
+        pencil.Erase(paper, "def");
+
+        paper.Text.Should().Be("abc    ");
+        paper.Text.Length.Should().Be(7);
+    }
 }
