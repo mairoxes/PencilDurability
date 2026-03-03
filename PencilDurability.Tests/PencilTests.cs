@@ -100,4 +100,17 @@ public class PencilTests
 
         paper.Text.Should().Be("aaaa ");
     }
+
+    [Fact]
+    public void Sharpen_DoesNothingWhenLengthIsZero()
+    {
+        var pencil = new Pencil(4, 0);
+        var paper = new Paper();
+
+        pencil.Write(paper, "aaaa");
+        pencil.Sharpen();
+        pencil.Write(paper, "a");
+
+        paper.Text.Should().Be("aaaa ");
+    }
 }
