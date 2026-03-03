@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36603.0 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PencilDurability", "PencilDurability\PencilDurability.csproj", "{0408524A-5A55-40BD-BD9A-6FB4F6573697}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PencilDurability.Tests", "PencilDurability.Tests\PencilDurability.Tests.csproj", "{C69F3A85-88AB-496E-84AD-ED1EC70AD259}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0408524A-5A55-40BD-BD9A-6FB4F6573697}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0408524A-5A55-40BD-BD9A-6FB4F6573697}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0408524A-5A55-40BD-BD9A-6FB4F6573697}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0408524A-5A55-40BD-BD9A-6FB4F6573697}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C69F3A85-88AB-496E-84AD-ED1EC70AD259}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C69F3A85-88AB-496E-84AD-ED1EC70AD259}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C69F3A85-88AB-496E-84AD-ED1EC70AD259}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C69F3A85-88AB-496E-84AD-ED1EC70AD259}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D3D3723A-00C2-4DF3-BA5B-022816A564B9}
+	EndGlobalSection
+EndGlobal
