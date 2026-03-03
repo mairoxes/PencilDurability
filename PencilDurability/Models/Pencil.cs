@@ -3,10 +3,19 @@ namespace PencilDurability.Models;
 public class Pencil
 {
     private int _durability;
+    private readonly int _initialDurability;
+    private int _length;
 
-    public Pencil(int durability = int.MaxValue)
+    public Pencil(int durability = int.MaxValue, int length = 0)
     {
         _durability = durability;
+        _initialDurability = durability;
+        _length = length;
+    }
+
+    public void Sharpen()
+    {
+        _durability = _initialDurability;
     }
 
     public void Write(Paper paper, string text)
