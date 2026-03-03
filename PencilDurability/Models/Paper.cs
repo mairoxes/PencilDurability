@@ -4,17 +4,22 @@ public class Paper
 {
     public string Text { get; set; } = string.Empty;
 
-    public void EditAt(int position, string text)
+    public int EditAt(int position, string text, int durability)
     {
         var chars = Text.ToCharArray();
         for (int i = 0; i < text.Length && position + i < chars.Length; i++)
         {
+            if (durability <= 0) break;
+
             if (chars[position + i] == ' ')
                 chars[position + i] = text[i];
             else
                 chars[position + i] = '@';
+
+            durability--;
         }
         Text = new string(chars);
+        return durability;
     }
 
     public int Erase(string word, int eraserDurability)

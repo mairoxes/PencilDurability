@@ -31,7 +31,7 @@ public class Pencil
 
     public void Edit(Paper paper, int position, string text)
     {
-        paper.EditAt(position, text);
+        _durability = paper.EditAt(position, text, _durability);
     }
 
     public void Write(Paper paper, string text)
