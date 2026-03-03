@@ -50,4 +50,15 @@ public class PencilTests
 
         paper.Text.Should().Be("Tex ");
     }
+
+    [Fact]
+    public void Write_SpacesAndNewlinesCostNothing()
+    {
+        var pencil = new Pencil(4);
+        var paper = new Paper();
+
+        pencil.Write(paper, "a b c d");
+
+        paper.Text.Should().Be("a b c d");
+    }
 }
