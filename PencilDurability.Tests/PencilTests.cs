@@ -85,4 +85,19 @@ public class PencilTests
 
         paper.Text.Should().Be("aaaabb");
     }
+
+    [Fact]
+    public void Sharpen_ReducesLengthByOne()
+    {
+        var pencil = new Pencil(4, 2);
+        var paper = new Paper();
+
+        pencil.Sharpen();
+        pencil.Sharpen();
+        pencil.Write(paper, "aaaa");
+        pencil.Sharpen();
+        pencil.Write(paper, "a");
+
+        paper.Text.Should().Be("aaaa ");
+    }
 }
