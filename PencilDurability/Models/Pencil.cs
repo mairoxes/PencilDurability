@@ -29,6 +29,11 @@ public class Pencil
         _eraserDurability = paper.Erase(word, _eraserDurability);
     }
 
+    public void Edit(Paper paper, int position, string text)
+    {
+        paper.EditAt(position, text);
+    }
+
     public void Write(Paper paper, string text)
     {
         foreach (var c in text)

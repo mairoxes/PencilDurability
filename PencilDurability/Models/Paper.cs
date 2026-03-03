@@ -4,6 +4,17 @@ public class Paper
 {
     public string Text { get; set; } = string.Empty;
 
+    public void EditAt(int position, string text)
+    {
+        var chars = Text.ToCharArray();
+        for (int i = 0; i < text.Length && position + i < chars.Length; i++)
+        {
+            if (chars[position + i] == ' ')
+                chars[position + i] = text[i];
+        }
+        Text = new string(chars);
+    }
+
     public int Erase(string word, int eraserDurability)
     {
         var index = Text.LastIndexOf(word);
