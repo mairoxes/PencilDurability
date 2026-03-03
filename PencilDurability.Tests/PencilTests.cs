@@ -211,4 +211,16 @@ public class PencilTests
 
         paper.Text.Should().Be("An artich@k@ay keeps the doctor away");
     }
+
+    [Fact]
+    public void Edit_DegradesPencilDurability()
+    {
+        var pencil = new Pencil(3);
+        var paper = new Paper();
+        paper.Text = "An       a day";
+
+        pencil.Edit(paper, 3, "onion");
+
+        paper.Text.Should().Be("An oni   a day");
+    }
 }
