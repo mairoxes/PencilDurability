@@ -22,6 +22,11 @@ public class Pencil
         }
     }
 
+    public void Erase(Paper paper, string word)
+    {
+        paper.Erase(word);
+    }
+
     public void Write(Paper paper, string text)
     {
         foreach (var c in text)
