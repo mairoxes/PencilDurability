@@ -72,4 +72,17 @@ public class PencilTests
 
         paper.Text.Should().Be("     ");
     }
+
+    [Fact]
+    public void Sharpen_RestoresDurability()
+    {
+        var pencil = new Pencil(4, 3);
+        var paper = new Paper();
+
+        pencil.Write(paper, "aaaa");
+        pencil.Sharpen();
+        pencil.Write(paper, "bb");
+
+        paper.Text.Should().Be("aaaabb");
+    }
 }
