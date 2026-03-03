@@ -199,4 +199,16 @@ public class PencilTests
 
         paper.Text.Should().Be("An onion a day keeps the doctor away");
     }
+
+    [Fact]
+    public void Edit_CollisionProducesAtSymbol()
+    {
+        var pencil = new Pencil();
+        var paper = new Paper();
+        paper.Text = "An       a day keeps the doctor away";
+
+        pencil.Edit(paper, 3, "artichoke");
+
+        paper.Text.Should().Be("An artich@k@ay keeps the doctor away");
+    }
 }
