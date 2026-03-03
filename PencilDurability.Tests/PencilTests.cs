@@ -187,4 +187,16 @@ public class PencilTests
 
         paper.Text.Should().Be("hel  ");
     }
+
+    [Fact]
+    public void Edit_FillsInErasedGap()
+    {
+        var pencil = new Pencil();
+        var paper = new Paper();
+        paper.Text = "An       a day keeps the doctor away";
+
+        pencil.Edit(paper, 3, "onion");
+
+        paper.Text.Should().Be("An onion a day keeps the doctor away");
+    }
 }
