@@ -8,6 +8,9 @@ public class PencilService : IPencilService
     private Paper _paper = new();
 
     public string PaperText => _paper.Text;
+    public int Durability => _pencil.Durability;
+    public int Length => _pencil.Length;
+    public int EraserDurability => _pencil.EraserDurability;
 
     public void Configure(int durability, int length, int eraserDurability)
     {

@@ -21,11 +21,25 @@ public class PencilController : ControllerBase
         return Ok();
     }
 
+    [HttpPost("reset")]
+    public ActionResult<StatusResponse> Reset([FromBody] ConfigureRequest request)
+    {
+        _service.Configure(request.Durability, request.Length, request.EraserDurability);
+        return Ok(GetStatus());
+    }
+
     [HttpPost("write")]
     public ActionResult<PaperResponse> Write([FromBody] WriteRequest request)
     {
         _service.Write(request.Text);
         return Ok(new PaperResponse { Text = _service.PaperText });
+    }
+
+    [HttpPost("sharpen")]
+    public ActionResult<StatusResponse> Sharpen()
+    {
+        _service.Sharpen();
+        return Ok(GetStatus());
     }
 
     [HttpPost("erase")]
@@ -47,4 +61,18 @@ public class PencilController : ControllerBase
     {
         return Ok(new PaperResponse { Text = _service.PaperText });
     }
+
+    [HttpGet("status")]
+    public ActionResult<StatusResponse> Status()
+    {
+        return Ok(GetStatus());
+    }
+
+    private StatusResponse GetStatus() => new StatusResponse
+    {
+        Text = _service.PaperText,
+        Durability = _service.Durability,
+        Length = _service.Length,
+        EraserDurability = _service.EraserDurability
+    };
 }

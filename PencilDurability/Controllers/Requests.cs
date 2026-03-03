@@ -15,3 +15,10 @@ public class EditRequest
     public string Text { get; set; } = "";
 }
 public class PaperResponse { public string Text { get; set; } = ""; }
+public class StatusResponse
+{
+    public string Text { get; set; } = "";
+    public int Durability { get; set; }
+    public int Length { get; set; }
+    public int EraserDurability { get; set; }
+}

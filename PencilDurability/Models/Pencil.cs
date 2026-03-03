@@ -7,6 +7,10 @@ public class Pencil
     private int _length;
     private int _eraserDurability;
 
+    public int Durability => _durability;
+    public int Length => _length;
+    public int EraserDurability => _eraserDurability;
+
     public Pencil(int durability = int.MaxValue, int length = 0, int eraserDurability = int.MaxValue)
     {
         _durability = durability;

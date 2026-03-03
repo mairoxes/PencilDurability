@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pencil Durability</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Pencil Durability Kata</h1>
+    <div class="container">
+        <div class="paper-panel">
+            <h2>Paper</h2>
+            <div id="paper" class="paper-display"></div>
+        </div>
+        <div class="controls-panel">
+            <h2>Controls</h2>
+
+            <div class="control-group">
+                <label>Write</label>
+                <input type="text" id="writeText" placeholder="text to write">
+                <button onclick="doWrite()">Write</button>
+            </div>
+
+            <div class="control-group">
+                <button onclick="doSharpen()">Sharpen</button>
+            </div>
+
+            <div class="control-group">
+                <label>Erase</label>
+                <input type="text" id="eraseText" placeholder="word to erase">
+                <button onclick="doErase()">Erase</button>
+            </div>
+
+            <div class="control-group">
+                <label>Edit</label>
+                <input type="number" id="editPos" placeholder="position" style="width: 70px">
+                <input type="text" id="editText" placeholder="replacement text">
+                <button onclick="doEdit()">Edit</button>
+            </div>
+
+            <hr>
+
+            <div class="status">
+                <h3>Pencil Status</h3>
+                <p>Durability: <span id="durability">-</span></p>
+                <p>Length: <span id="length">-</span></p>
+                <p>Eraser: <span id="eraser">-</span></p>
+            </div>
+
+            <hr>
+
+            <div class="control-group">
+                <label>Reset Pencil</label>
+                <div>
+                    <input type="number" id="resetDurability" placeholder="durability" value="100">
+                    <input type="number" id="resetLength" placeholder="length" value="5">
+                    <input type="number" id="resetEraser" placeholder="eraser" value="50">
+                </div>
+                <button onclick="doReset()">Reset</button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

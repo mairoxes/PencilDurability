@@ -1,0 +1,118 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    background: #f5f5f5;
+    color: #333;
+    padding: 20px 40px;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+h2 {
+    font-size: 1.1em;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+h3 {
+    font-size: 0.95em;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.container {
+    display: flex;
+    gap: 30px;
+    max-width: 1000px;
+}
+
+.paper-panel {
+    flex: 1;
+}
+
+.paper-display {
+    font-family: "Courier New", Courier, monospace;
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 16px;
+    min-height: 300px;
+    white-space: pre-wrap;
+    word-break: break-all;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.controls-panel {
+    width: 320px;
+}
+
+.control-group {
+    margin-bottom: 14px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 0.85em;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="number"] {
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    font-size: 13px;
+    margin-bottom: 4px;
+    width: 100%;
+}
+
+input[type="number"] {
+    width: 80px;
+}
+
+.control-group div {
+    display: flex;
+    gap: 6px;
+}
+
+.control-group div input[type="number"] {
+    flex: 1;
+    width: auto;
+}
+
+button {
+    padding: 6px 14px;
+    background: #4a7c59;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+button:hover {
+    background: #3d6a4b;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 16px 0;
+}
+
+.status p {
+    font-size: 0.9em;
+    margin-bottom: 4px;
+}
+
+.status span {
+    font-weight: 600;
+}
