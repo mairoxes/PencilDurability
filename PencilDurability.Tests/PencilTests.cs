@@ -113,4 +113,16 @@ public class PencilTests
 
         paper.Text.Should().Be("aaaa ");
     }
+
+    [Fact]
+    public void Erase_RemovesLastOccurrence()
+    {
+        var pencil = new Pencil();
+        var paper = new Paper();
+
+        pencil.Write(paper, "How much wood would a woodchuck chuck if a woodchuck could chuck wood?");
+        pencil.Erase(paper, "chuck");
+
+        paper.Text.Should().Be("How much wood would a woodchuck chuck if a woodchuck could       wood?");
+    }
 }
