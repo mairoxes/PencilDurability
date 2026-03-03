@@ -175,4 +175,16 @@ public class PencilTests
 
         paper.Text.Should().Be("      d");
     }
+
+    [Fact]
+    public void Erase_WornEraserStopsMidWord()
+    {
+        var pencil = new Pencil(eraserDurability: 2);
+        var paper = new Paper();
+
+        pencil.Write(paper, "hello");
+        pencil.Erase(paper, "hello");
+
+        paper.Text.Should().Be("hel  ");
+    }
 }
