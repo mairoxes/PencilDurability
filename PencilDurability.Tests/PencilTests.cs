@@ -125,4 +125,17 @@ public class PencilTests
 
         paper.Text.Should().Be("How much wood would a woodchuck chuck if a woodchuck could       wood?");
     }
+
+    [Fact]
+    public void Erase_TwiceRemovesSecondToLast()
+    {
+        var pencil = new Pencil();
+        var paper = new Paper();
+
+        pencil.Write(paper, "How much wood would a woodchuck chuck if a woodchuck could chuck wood?");
+        pencil.Erase(paper, "chuck");
+        pencil.Erase(paper, "chuck");
+
+        paper.Text.Should().Be("How much wood would a woodchuck chuck if a wood      could       wood?");
+    }
 }
